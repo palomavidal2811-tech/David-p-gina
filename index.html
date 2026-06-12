@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reduciendo nuestra Huella - EPO 165</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #D8F3DC;
+        }
+
+        header {
+            background-color: #1B4332;
+            padding: 20px 10px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border-bottom: 4px solid #40916C;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        nav ul li {
+            margin: 0;
+            position: relative;
+        }
+
+        nav ul li a {
+            color: #1B4332;
+            background-color: #FFFFFF;
+            text-decoration: none;
+            padding: 12px 22px;
+            display: block;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            border-radius: 25px;
+            border: 2px solid transparent;            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+
+        nav ul li a:hover {
+            background-color: #40916C;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(64, 145, 108, 0.4);
+        }
+
+        nav ul li a.active {
+            background-color: #40916C;
+            color: white;
+            border-color: #2D6A4F;
+            box-shadow: 0 4px 12px rgba(64, 145, 108, 0.5);
+            transform: translateY(-1px);
+        }
+
+        /* Dropdown Menu Styles */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-btn {
+            background-color: #FFFFFF;
+            color: #1B4332;
+            padding: 12px 35px 12px 22px;
+            font-size: 14px;
+            font-weight: bold;
+            border: 2px solid transparent;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dropdown-btn:hover {
+            background-color: #40916C;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(64, 145, 108, 0.4);
+        }
+
+        .dropdown-btn.active {
+            background-color: #40916C;            color: white;
+            border-color: #2D6A4F;
+            box-shadow: 0 4px 12px rgba(64, 145, 108, 0.5);
+        }
+
+        .dropdown-btn::after {
+            content: '▼';
+            font-size: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .dropdown.active .dropdown-btn::after {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 240px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            border-radius: 12px;
+            z-index: 1000;
+            top: 100%;
+            margin-top: 8px;
+            overflow: hidden;
+            border: 2px solid #40916C;
+        }
+
+        .dropdown-content a {
+            color: #1B4332;
+            padding: 14px 20px;
+            text-decoration: none;
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid #f0f0f0;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .dropdown-content a::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background-color: #40916C;            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #D8F3DC;
+            color: #1B4332;
+            padding-left: 28px;
+        }
+
+        .dropdown-content a:hover::before {
+            transform: scaleY(1);
+        }
+
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown.active .dropdown-content {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .seccion {
+            display: none;
+            padding: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .seccion.activa {
+            display: block;
+        }
+
+        .contenido {
+            background-color: #D8F3DC;
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 10px;            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-left: 5px solid #40916C;
+        }
+
+        h1 {
+            color: #1B4332;
+            text-align: center;
+            border-bottom: 3px solid #40916C;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #1B4332;
+            margin-top: 20px;
+            border-left: 5px solid #40916C;
+            padding-left: 15px;
+        }
+
+        h3 {
+            color: #2D6A4F;
+            margin-top: 15px;
+        }
+
+        p, ul, ol {
+            color: #1B4332;
+            line-height: 1.6;
+        }
+
+        .imagen-centro {
+            display: block;
+            margin: 20px auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border: 3px solid #2D6A4F;
+        }
+
+        .dato-importante {
+            background-color: #40916C;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-weight: bold;
+            color: white;
+            border-left: 4px solid #2D6A4F;
+        }
+
+        footer {
+            background-color: #1B4332;
+            color: #D8F3DC;
+            text-align: center;            padding: 20px;
+            margin-top: 40px;
+        }
+
+        footer a {
+            color: #95D5B2;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        footer a:hover {
+            color: #52B788;
+            text-decoration: underline;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        ul, ol {
+            padding-left: 30px;
+        }
+
+        li {
+            margin: 10px 0;
+        }
+
+        .grid-arboles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .card-arbol {
+            background-color: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+            border-top: 4px solid #2D6A4F;
+        }
+
+        .card-arbol:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+        .card-arbol h4 {
+            color: #2D6A4F;
+            margin-top: 0;
+            font-size: 24px;
+        }
+
+        .card-arbol img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 2px solid #40916C;
+        }
+
+        .card-arbol .dato {
+            background-color: #D8F3DC;
+            padding: 8px;
+            border-radius: 5px;
+            margin: 5px 0;
+            font-size: 14px;
+            border-left: 3px solid #2D6A4F;
+            color: #1B4332;
+        }
+
+        .info-completa {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px solid #2D6A4F;
+        }
+
+        .tabla-datos {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        .tabla-datos td {
+            padding: 10px;
+            border-bottom: 1px solid #2D6A4F;
+        }
+
+        .tabla-datos td:first-child {
+            font-weight: bold;
+            width: 40%;
+            color: #2D6A4F;
+        }
+        /* Estilos para la sección de mapas */
+        .mapa-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border-left: 5px solid #2D6A4F;
+        }
+
+        .mapa-container h3 {
+            color: #1B4332;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .mapa-container iframe {
+            width: 100%;
+            max-width: 800px;
+            height: 450px;
+            border: 0;
+            border-radius: 8px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* Estilos para el formulario */
+        .formulario-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border-left: 5px solid #2D6A4F;
+            text-align: center;
+            overflow-x: auto;
+        }
+
+        .formulario-container iframe {
+            width: 100%;
+            max-width: 640px;
+            min-height: 800px;
+            border: 0;
+            border-radius: 8px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .formulario-error {
+            background-color: #e6f4ea;            border: 2px solid #40916C;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .formulario-error.activo {
+            display: block;
+        }
+
+        .btn-formulario {
+            background-color: #40916C;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+
+        .btn-formulario:hover {
+            background-color: #2D6A4F;
+        }
+
+        @media (max-width: 768px) {
+            .mapa-container iframe {
+                height: 350px;
+            }
+            .formulario-container iframe {
+                height: 600px;
+            }
+            nav ul li a,
+            .dropdown-btn {
+                padding: 10px 15px;
+                font-size: 12px;
+            }
+            .dropdown-content {
+                min-width: 200px;
+            }
+        }
+    </style>
+</head>
+<body bgcolor="#D8F3DC">
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+    <header>
+        <nav>            <ul>
+                <li><a href="#" onclick="mostrarSeccion('inicio'); return false;" class="active" id="tab-inicio">Inicio</a></li>
+                <li><a href="#" onclick="mostrarSeccion('aculco'); return false;" id="tab-aculco">Aculco</a></li>
+                <li><a href="#" onclick="mostrarSeccion('sanlucas'); return false;" id="tab-sanlucas">San Lucas Totolmaloya</a></li>
+                
+                <!-- Dropdown Menu -->
+                <li class="dropdown" id="dropdown-menu">
+                    <button class="dropdown-btn" onclick="toggleDropdown()">Más Opciones</button>
+                    <div class="dropdown-content">
+                        <a href="#" onclick="mostrarSeccion('comunidad2'); return false;" id="tab-comunidad2">Vivero y Reforestación</a>
+                        <a href="#" onclick="mostrarSeccion('comunidad3'); return false;" id="tab-comunidad3">Bosques y Biodiversidad</a>
+                        <a href="#" onclick="mostrarSeccion('mapas'); return false;" id="tab-mapas">Mapas</a>
+                        <a href="#" onclick="mostrarSeccion('formulario'); return false;" id="tab-formulario">Formulario</a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- SECCIÓN INICIO -->
+    <div id="inicio" class="seccion activa">
+        <div class="contenido">
+            <h1>REDUCIENDO NUESTRA HUELLA</h1>
+            
+            <div class="logo">
+                <img src="arbol.jpg" alt="Logo Reforestación" width="300" class="imagen-centro">
+            </div>
+
+            <h2>¿Qué es la reforestación?</h2>
+            <p>
+                La reforestación es el proceso de plantar árboles en áreas donde antes existían bosques 
+                pero que han sido destruidos o degradados. En nuestro municipio de Aculco, es fundamental 
+                plantar especies nativas que se adapten naturalmente a nuestras condiciones climáticas y de suelo.
+            </p>
+
+            <div class="dato-importante">
+                ¿Sabías que un solo árbol puede absorber hasta 22 kg de CO2 al año? 
+                Cada árbol cuenta en la lucha contra el cambio climático.
+            </div>
+
+            <h2>Importancia de la reforestación</h2>
+            <ul>
+                <li><strong>Aire limpio:</strong> Los árboles filtran contaminantes y producen oxígeno</li>
+                <li><strong>Agua:</strong> Protegen manantiales como El Limpio y El Chacón</li>
+                <li><strong>Suelo:</strong> Previenen la erosión y mejoran la fertilidad</li>
+                <li><strong>Biodiversidad:</strong> Hogar de aves, mamíferos e insectos</li>
+                <li><strong>Clima:</strong> Regulan la temperatura y capturan carbono</li>
+            </ul>
+
+            <div class="dato-importante">                Los incendios forestales son 98% provocados por el ser humano. 
+                La prevención está en nuestras manos.
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN ACULCO -->
+    <div id="aculco" class="seccion">
+        <div class="contenido">
+            <h1>Aculco</h1>
+            
+            <h2>Municipio de Aculco</h2>
+            <p>
+                Aculco cuenta con aproximadamente 49,000 hectáreas de terreno, 
+                de las cuales 9,071 hectáreas son de uso forestal.
+            </p>
+
+            <div class="dato-importante">
+                Zonas forestales: Cerro de Ñadó, ejidos de los Ailes, Cozumbre de Peca, 
+                La Concepción y San Lucas Totolmaloya.
+            </div>
+
+            <h2>Información de Aculco</h2>
+            <div class="info-completa">
+                <table class="tabla-datos">
+                    <tr>
+                        <td>Ubicación:</td>
+                        <td>Región noroeste del Estado de México</td>
+                    </tr>
+                    <tr>
+                        <td>Altitud:</td>
+                        <td>2,300 msnm</td>
+                    </tr>
+                    <tr>
+                        <td>Clima:</td>
+                        <td>Templado subhúmedo</td>
+                    </tr>
+                    <tr>
+                        <td>Áreas protegidas:</td>
+                        <td>Parque de los Pueblos, Santuario de la Presa de La Barra</td>
+                    </tr>
+                </table>
+            </div>
+
+            <img src="aculco (1).jpg" alt="Municipio de Aculco" width="300" class="imagen-centro">
+
+            <h2>Especies Forestales de Nuestra Región</h2>
+            <p>Conoce los principales árboles que encontramos en los bosques de Aculco:</p>
+            
+            <div class="grid-arboles">                <div class="card-arbol">
+                    <h4>Pino</h4>
+                    <img src="pino.jpg" alt="Pino">
+                    <div class="dato"><strong>Nombre científico:</strong> Pinus spp.</div>
+                    <div class="dato"><strong>Altura:</strong> 25-40 metros</div>
+                    <div class="dato"><strong>Vida útil:</strong> 200-300 años</div>
+                    <div class="dato"><strong>Crecimiento:</strong> Rápido</div>
+                    <p><strong>Características:</strong> Árbol de hoja perenne con agujas largas agrupadas en fascículos. 
+                    Tronco recto y corteza gruesa que se agrieta con la edad.</p>
+                    <p><strong>Usos:</strong> Madera para construcción, muebles, papel; resina para barnices; 
+                    prevención de erosión en laderas.</p>
+                    <p><strong>Dato curioso:</strong> Los pinos pueden sobrevivir a incendios forestales 
+                    gracias a su gruesa corteza protectora.</p>
+                </div>
+
+                <div class="card-arbol">
+                    <h4>Encino</h4>
+                    <img src="encino.jpg" alt="Encino">
+                    <div class="dato"><strong>Nombre científico:</strong> Quercus spp.</div>
+                    <div class="dato"><strong>Altura:</strong> 15-25 metros</div>
+                    <div class="dato"><strong>Vida útil:</strong> 300-500 años</div>
+                    <div class="dato"><strong>Crecimiento:</strong> Lento</div>
+                    <p><strong>Características:</strong> Árbol robusto de hoja ancha y caduca. Produce bellotas 
+                    que son alimento importante para fauna silvestre como ardillas y aves.</p>
+                    <p><strong>Usos:</strong> Madera dura para muebles de alta calidad, carbón vegetal, 
+                    alimento para animales, leña.</p>
+                    <p><strong>Dato curioso:</strong> Un encino puede producir más de 10,000 bellotas en una sola temporada.</p>
+                </div>
+
+                <div class="card-arbol">
+                    <h4>Ocote</h4>
+                    <img src="ocote.jpg" alt="Ocote">
+                    <div class="dato"><strong>Nombre científico:</strong> Pinus oocarpa</div>
+                    <div class="dato"><strong>Altura:</strong> 20-30 metros</div>
+                    <div class="dato"><strong>Vida útil:</strong> 150-200 años</div>
+                    <div class="dato"><strong>Crecimiento:</strong> Muy rápido</div>
+                    <p><strong>Características:</strong> Pino muy resinoso de crecimiento rápido. 
+                    Agujas largas y flexibles. Muy resistente al fuego y a suelos pobres.</p>
+                    <p><strong>Usos:</strong> Leña de alta calidad, antorchas naturales (ocote encendido), 
+                    madera para construcción rural, resina.</p>
+                    <p><strong>Dato curioso:</strong> El ocote se usa tradicionalmente como encendedor 
+                    natural por su alto contenido de resina inflamable.</p>
+                </div>
+
+                <div class="card-arbol">
+                    <h4>Madroño</h4>
+                    <img src="Arbutus.jpg" alt="Madroño">
+                    <div class="dato"><strong>Nombre científico:</strong> Arbutus xalapensis</div>
+                    <div class="dato"><strong>Altura:</strong> 10-15 metros</div>
+                    <div class="dato"><strong>Vida útil:</strong> 100-150 años</div>                    <div class="dato"><strong>Crecimiento:</strong> Medio</div>
+                    <p><strong>Características:</strong> Árbol de corteza rojiza que se desprende en láminas, 
+                    revelando corteza nueva de color verde o canela. Hojas perennes y frutos comestibles.</p>
+                    <p><strong>Usos:</strong> Frutos comestibles (madroños), madera para herramientas, 
+                    ornamental por su hermosa corteza, medicina tradicional.</p>
+                    <p><strong>Dato curioso:</strong> La corteza del madroño se renueva anualmente, 
+                    similar a como lo hacen las serpientes.</p>
+                </div>
+
+                <div class="card-arbol">
+                    <h4>Pino Blanco</h4>
+                    <img src="pino blanco.jpeg" alt="Pino Blanco">
+                    <div class="dato"><strong>Nombre científico:</strong> Pinus montezumae</div>
+                    <div class="dato"><strong>Altura:</strong> 25-35 metros</div>
+                    <div class="dato"><strong>Vida útil:</strong> 250-300 años</div>
+                    <div class="dato"><strong>Crecimiento:</strong> Rápido</div>
+                    <p><strong>Características:</strong> Pino de corteza clara casi blanca en árboles jóvenes. 
+                    Agujas largas (20-30 cm) agrupadas de 5 en 5. Conos grandes y pesados.</p>
+                    <p><strong>Usos:</strong> Madera de alta calidad para muebles, construcción, 
+                    carpintería fina; piñones comestibles.</p>
+                    <p><strong>Dato curioso:</strong> Es una de las especies de pino con las agujas más largas del mundo.</p>
+                </div>
+
+                <div class="card-arbol">
+                    <h4>Pino Colorado</h4>
+                    <img src="pino colorado.jpeg" alt="Pino Colorado">
+                    <div class="dato"><strong>Nombre científico:</strong> Pinus pseudostrobus</div>
+                    <div class="dato"><strong>Altura:</strong> 20-30 metros</div>
+                    <div class="dato"><strong>Vida útil:</strong> 200-250 años</div>
+                    <div class="dato"><strong>Crecimiento:</strong> Medio-Rápido</div>
+                    <p><strong>Características:</strong> Corteza de color rojizo o anaranjado. 
+                    Agujas largas y flexibles. Muy resistente a sequías y suelos pobres.</p>
+                    <p><strong>Usos:</strong> Madera para construcción, postes, leña, 
+                    reforestación en zonas áridas y semiáridas.</p>
+                    <p><strong>Dato curioso:</strong> Su nombre "colorado" viene del color característico 
+                    de su corteza en la edad adulta.</p>
+                </div>
+
+                <div class="card-arbol">
+                    <h4>Encino Roble</h4>
+                    <img src="encino roble.jpeg" alt="Encino Roble">
+                    <div class="dato"><strong>Nombre científico:</strong> Quercus robur / Quercus spp.</div>
+                    <div class="dato"><strong>Altura:</strong> 20-30 metros</div>
+                    <div class="dato"><strong>Vida útil:</strong> 400-600 años</div>
+                    <div class="dato"><strong>Crecimiento:</strong> Lento</div>
+                    <p><strong>Características:</strong> Árbol majestuoso de madera extremadamente dura y resistente. 
+                    Hojas lobuladas características. Sistema radicular muy profundo.</p>
+                    <p><strong>Usos:</strong> Madera premium para muebles de lujo, barriles para vino y whisky, 
+                    construcción naval, carbón de alta calidad.</p>
+                    <p><strong>Dato curioso:</strong> Los robles pueden vivir más de 500 años y son                     símbolos de fuerza y longevidad en muchas culturas.</p>
+                </div>
+            </div>
+
+            <h2>Época de reforestación</h2>
+            <div class="dato-importante">
+                <strong>Mejor época:</strong> Mayo a Septiembre (temporada de lluvias)<br>
+                Durante esta época, los árboles jóvenes tienen 85% más probabilidad de supervivencia.
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN SAN LUCAS TOTOLMALOYA -->
+    <div id="sanlucas" class="seccion">
+        <div class="contenido">
+            <h1>San Lucas Totolmaloya</h1>
+            
+            <h2>Nuestra Comunidad</h2>
+            <p>
+                San Lucas Totolmaloya es una comunidad del municipio de Aculco comprometida 
+                con el cuidado del medio ambiente. Formamos parte de los ejidos que conforman 
+                las zonas forestales protegidas de nuestra región.
+            </p>
+
+            <img src="san lucas.png" alt="San Lucas Totolmaloya" width="300" class="imagen-centro">
+
+            <h2>Técnicas correctas de plantación</h2>
+            <div class="dato-importante">
+                <strong>Fórmula del éxito:</strong> Cepa de 40x40 cm + Borde de retención + Riego = Árbol saludable
+            </div>
+            
+            <div class="info-completa">
+                <h3>Paso a paso para plantar correctamente:</h3>
+                <ol>
+                    <li><strong>Cepa adecuada:</strong> Hoyo de 40 cm de profundidad y 40 cm de ancho. 
+                    La tierra debe estar suelta y sin piedras grandes.</li>
+                    <li><strong>Borde de retención:</strong> Crear un montículo de tierra alrededor del árbol 
+                    para captar agua de lluvia y riego.</li>
+                    <li><strong>Especies nativas:</strong> Usar solo árboles adaptados a la región 
+                    (pino, encino, ocote, madroño).</li>
+                    <li><strong>Manipulación correcta:</strong> Tomar la planta solo de la cepa (raíz con tierra), 
+                    nunca del tallo para no dañarlo.</li>
+                    <li><strong>Riego inicial:</strong> Regar inmediatamente después de plantar con 10-15 litros de agua.</li>
+                    <li><strong>Mantenimiento:</strong> Revisar semanalmente durante los primeros 3 meses.</li>
+                </ol>
+            </div>
+
+            <h2>Calendario de Reforestación</h2>
+            <div class="dato-importante">
+                <strong>Temporada óptima:</strong> Mayo a Septiembre<br>                <strong>Razón:</strong> Los árboles reciben agua natural de las lluvias, 
+                reduciendo el trabajo de riego y aumentando la supervivencia.
+            </div>
+
+            <div class="dato-importante">
+                <strong>Logro del Ejido de los Ailes:</strong><br>
+                Más de 120,000 árboles reforestados en 2 años<br>
+                Tasa de supervivencia: 85%<br>
+                Especies principales: Pino, Encino y Ocote
+            </div>
+
+            <h2>Errores comunes a evitar</h2>
+            <ul>
+                <li>Plantar en época de secas (noviembre-abril)</li>
+                <li>Hacer hoyos muy pequeños</li>
+                <li>No compactar la tierra alrededor de la raíz</li>
+                <li>No crear el borde de retención de agua</li>
+                <li>Plantar especies no nativas (eucalipto, casuarina)</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- SECCIÓN COMUNIDAD 2 -->
+    <div id="comunidad2" class="seccion">
+        <div class="contenido">
+            <h1>Vivero y Reforestación</h1>
+            
+            <h2>Presidencia Municipal y Trámites</h2>
+            <p>
+                La Presidencia Municipal de Aculco, a través de la Dirección de Ecología, 
+                apoya con donación de árboles para reforestación.
+            </p>
+
+            <img src="presidencia.jpg" alt="Presidencia Municipal de Aculco" width="300" class="imagen-centro">
+
+            <h2>¿Cómo solicitar árboles?</h2>
+            <div class="info-completa">
+                <h3>Requisitos y procedimiento:</h3>
+                <ol>
+                    <li>Acudir a la <strong>oficina de partes</strong> en Presidencia Municipal</li>
+                    <li>Llenar la solicitud de apoyo (requiere identificación oficial INE o acta de nacimiento)</li>
+                    <li>Especificar la especie nativa que se necesita (pino, encino, ocote, etc.)</li>
+                    <li>La donación es de <strong>1 a 200 árboles</strong> por solicitud</li>
+                    <li>Recibir <strong>capacitación técnica</strong> gratuita sobre plantación y cuidados</li>
+                    <li>Compromiso de plantar y dar mantenimiento por al menos 1 año</li>
+                </ol>
+            </div>
+
+            <h2>Especies Disponibles en el Vivero Municipal</h2>
+            <div class="grid-arboles">                <div class="card-arbol">
+                    <h4>Pino Blanco</h4>
+                    <img src="pino blanco.jpeg" alt="Pino Blanco">
+                    <div class="dato"><strong>Disponibilidad:</strong> Alta</div>
+                    <div class="dato"><strong>Crecimiento:</strong> Rápido</div>
+                    <div class="dato"><strong>Cuidados:</strong> Medianos</div>
+                </div>
+                <div class="card-arbol">
+                    <h4>Pino Colorado</h4>
+                    <img src="pino colorado.jpeg" alt="Pino Colorado">
+                    <div class="dato"><strong>Disponibilidad:</strong> Media</div>
+                    <div class="dato"><strong>Crecimiento:</strong> Medio</div>
+                    <div class="dato"><strong>Cuidados:</strong> Bajos</div>
+                </div>
+                <div class="card-arbol">
+                    <h4>Encino Roble</h4>
+                    <img src="encino roble.jpeg" alt="Encino Roble">
+                    <div class="dato"><strong>Disponibilidad:</strong> Media</div>
+                    <div class="dato"><strong>Crecimiento:</strong> Lento</div>
+                    <div class="dato"><strong>Cuidados:</strong> Altos</div>
+                </div>
+                <div class="card-arbol">
+                    <h4>Ocote</h4>
+                    <img src="ocote.jpg" alt="Ocote">
+                    <div class="dato"><strong>Disponibilidad:</strong> Alta</div>
+                    <div class="dato"><strong>Crecimiento:</strong> Muy rápido</div>
+                    <div class="dato"><strong>Cuidados:</strong> Bajos</div>
+                </div>
+            </div>
+
+            <div class="dato-importante">
+                <strong>Compromiso ambiental:</strong> Por cada árbol retirado por causas justificadas, 
+                se deben plantar 3 nuevos árboles.
+            </div>
+
+            <h2>Capacitación Incluida</h2>
+            <p>
+                Al recibir los árboles, el personal de la Dirección de Ecología proporciona:
+            </p>
+            <ul>
+                <li>Técnicas de plantación correcta</li>
+                <li>Manejo adecuado de las plantas (solo de la cepa)</li>
+                <li>Preparación del terreno</li>
+                <li>Calendario de riego y mantenimiento</li>
+                <li>Identificación de plagas y enfermedades</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- SECCIÓN COMUNIDAD 3 -->    <div id="comunidad3" class="seccion">
+        <div class="contenido">
+            <h1>Bosques y Biodiversidad</h1>
+            
+            <h2>Recursos Naturales y Belleza de Nuestra Región</h2>
+            <p>
+                Nuestra comunidad cuenta con hermosos paisajes naturales que debemos proteger. 
+                Las cascadas y cuerpos de agua son parte vital de nuestro ecosistema forestal.
+            </p>
+
+            <img src="cascadas.jpg" alt="Cascadas de la región" width="300" class="imagen-centro">
+
+            <h2>Beneficios de los Bosques</h2>
+            <div class="grid-arboles">
+                <div class="card-arbol">
+                    <h4>Captación de Agua</h4>
+                    <p>Un bosque maduro puede captar hasta 8,000 litros de agua por hectárea al día. 
+                    Los bosques funcionan como esponjas naturales que alimentan manantiales y ríos.</p>
+                </div>
+                <div class="card-arbol">
+                    <h4>Biodiversidad</h4>
+                    <p>Los bosques nativos albergan más del 80% de la biodiversidad terrestre. 
+                    En Aculco encontramos aves, mamíferos, reptiles e insectos que dependen del bosque.</p>
+                </div>
+                <div class="card-arbol">
+                    <h4>Regulación Climática</h4>
+                    <p>Los bosques reducen la temperatura local entre 2 y 8 grados. 
+                    Además, capturan CO2 y producen oxígeno vital para nuestra respiración.</p>
+                </div>
+                <div class="card-arbol">
+                    <h4>Suelo Fértil</h4>
+                    <p>Las raíces previenen la erosión y las hojas que caen aportan nutrientes al suelo, 
+                    mejorando la fertilidad para futuras generaciones de plantas.</p>
+                </div>
+            </div>
+
+            <h2>Impacto de los Incendios Forestales</h2>
+            <div class="dato-importante">
+                <strong>Dato alarmante:</strong> 98% de los incendios son provocados por el ser humano<br>
+                <strong>Principales causas en Aculco:</strong> Quemas agrícolas, fogatas mal apagadas, cigarros
+            </div>
+
+            <h2>¿Qué puedes hacer tú?</h2>
+            <div class="info-completa">
+                <h3>Acciones concretas para proteger nuestros bosques:</h3>
+                <ul>
+                    <li><strong>Participar</strong> en jornadas de reforestación comunitaria</li>
+                    <li><strong>Educar</strong> a tu familia y amigos sobre especies nativas</li>
+                    <li><strong>Cuidar</strong> los árboles ya plantados (riego, limpieza)</li>
+                    <li><strong>Denunciar</strong> tala ilegal y quemas forestales (fotos y videos como evidencia)</li>                    <li><strong>Apoyar</strong> en viveros comunitarios y actividades de conservación</li>
+                    <li><strong>Evitar</strong> el uso de fuego en zonas forestales</li>
+                    <li><strong>Promover</strong> el reciclaje y consumo responsable</li>
+                    <li><strong>No tirar</strong> basura en bosques y áreas naturales</li>
+                    <li><strong>Respetar</strong> las áreas protegidas y señalización</li>
+                </ul>
+            </div>
+
+            <div class="dato-importante">
+                <strong>Reflexión:</strong> "No heredamos la tierra de nuestros padres, 
+                la tomamos prestada de nuestros hijos." - Proverbio Indígena
+            </div>
+
+            <h2>Parque de los Pueblos</h2>
+            <div class="info-completa">
+                <p>
+                    Nuestra región forma parte del Parque de los Pueblos, una zona protegida 
+                    que incluye ejidos de Aculco, Jilotepec y otras comunidades del Estado de México.
+                </p>
+                <p>
+                    <strong>Importancia:</strong> Esta área es vital para la conservación del agua y la biodiversidad. 
+                    Los bosques del Parque de los Pueblos alimentan presas y cuerpos de agua que abastecen 
+                    a la periferia de la Ciudad de México.
+                </p>
+            </div>
+
+            <div class="dato-importante">
+                <strong>Compromiso generacional:</strong> Cada árbol que plantamos hoy 
+                es un regalo para las futuras generaciones. Un pino puede vivir 300 años, 
+                tu árbol vivirá más que tus bisnietos.
+            </div>
+
+            <h2>Contacto y Denuncias</h2>
+            <p>
+                <strong>Dirección de Ecología - Aculco</strong><br>
+                Ubicación: Oficinas administrativas, calle Alfonso Díaz de la Vega num 03, Aculco<br>
+                Horario: Lunes a Viernes 9:00 - 17:00 hrs<br>
+                <em>Para denuncias ambientales: acudir personalmente con evidencia fotográfica</em>
+            </p>
+        </div>
+    </div>
+
+    <!-- SECCIÓN MAPAS -->
+    <div id="mapas" class="seccion">
+        <div class="contenido">
+            <h1>Mapas de Ubicación</h1>
+            <p style="text-align: center; margin-bottom: 30px;">
+                Conoce la ubicación de nuestras principales comunidades y ejidos en el municipio de Aculco
+            </p>
+            <div class="mapa-container">
+                <h3>LA SOLEDAD BARRIO</h3>
+                <div class="info-completa" style="margin: 15px 0; border-left: 4px solid #40916C;">
+                    <p><strong>Ubicación:</strong> Comunidad ubicada en la región centro del municipio de Aculco, 
+                    a aproximadamente 2,300 msnm.</p>
+                    <p><strong>Características:</strong> Zona predominantemente rural con actividades agrícolas 
+                    y forestales. Forma parte de los ejidos comprometidos con la conservación del medio ambiente.</p>
+                    <p><strong>Importancia ecológica:</strong> Esta comunidad cuenta con áreas de bosque de pino-encino 
+                    que son vitales para la captación de agua y la prevención de la erosión del suelo.</p>
+                    <div class="dato-importante" style="margin-top: 15px;">
+                        <strong>Actividades de reforestación:</strong> Se han realizado jornadas de plantación 
+                        de especies nativas (pino blanco, encino y ocote) para recuperar áreas degradadas.
+                    </div>
+                </div>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d36728.68467321886!2d-99.83384140866657!3d20.091099451341208!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d3ab6558f16f63%3A0x8d2db9ab4ef58e3e!2s50376%20La%20Soledad%20Barrio%2C%20M%C3%A9x.!5e1!3m2!1ses-419!2smx!4v1776533200057!5m2!1ses-419!2smx" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+
+            <div class="mapa-container">
+                <h3>ARROYO ZARCO EJIDO</h3>
+                <div class="info-completa" style="margin: 15px 0; border-left: 4px solid #40916C;">
+                    <p><strong>Ubicación:</strong> Ejido localizado en la zona oriente del municipio, 
+                    caracterizado por su topografía accidentada y presencia de cuerpos de agua temporales.</p>
+                    <p><strong>Características:</strong> Comunidad ejidal con tradición agrícola y forestal. 
+                    Sus habitantes han trabajado activamente en la conservación de los bosques nativos.</p>
+                    <p><strong>Importancia ecológica:</strong> El ejido protege manantiales y zonas de recarga 
+                    acuífera que abastecen a comunidades vecinas. Los bosques de esta zona son hogar de 
+                    biodiversidad local incluyendo aves migratorias y especies endémicas.</p>
+                    <div class="dato-importante" style="margin-top: 15px;">
+                        <strong>Logros ambientales:</strong> Más de 5,000 árboles plantados en los últimos 3 años, 
+                        con una tasa de supervivencia del 80%. Especies principales: pino colorado y encino roble.
+                    </div>
+                </div>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d36726.05486965216!2d-99.74451655866464!3d20.102312251202807!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d3b28760df3e79%3A0xaaf52b2db451da6f!2s50373%20Arroyo%20Zarco%20Ejido%2C%20M%C3%A9x.!5e1!3m2!1ses-419!2smx!4v1776563857623!5m2!1ses-419!2smx" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+
+            <div class="mapa-container">
+                <h3>SANTA ANA MATLAVAT</h3>
+                <div class="info-completa" style="margin: 15px 0; border-left: 4px solid #40916C;">
+                    <p><strong>Ubicación:</strong> Comunidad situada en la región norte del municipio de Aculco, 
+                    colindante con el Estado de Hidalgo. Centro comunitario con servicios básicos.</p>
+                    <p><strong>Características:</strong> Santa Ana Matlavat es una de las comunidades más 
+                    pobladas de la región, con una mezcla de actividades agrícolas, ganaderas y forestales. 
+                    Cuenta con escuelas y servicios comunitarios.</p>
+                    <p><strong>Importancia ecológica:</strong> La comunidad protege importantes extensiones 
+                    de bosque que forman parte del corredor biológico del Parque de los Pueblos. Sus bosques 
+                    contribuyen a la regulación del clima local y la conservación del suelo.</p>
+                    <div class="dato-importante" style="margin-top: 15px;">
+                        <strong>Proyectos ambientales:</strong> Vivero comunitario activo, programas de 
+                        reforestación anual y brigadas de prevención de incendios forestales. 
+                        Producción aproximada: 3,000 plantas anuales de especies nativas.                    </div>
+                </div>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d73439.6176509918!2d-99.83880216094349!3d20.128919762719498!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d3ac1879dd7149%3A0x6e07e01917a184a!2s50370%20Santa%20Ana%20Matlavat%20Centro%2C%20M%C3%A9x.!5e1!3m2!1ses-419!2smx!4v1776564216922!5m2!1ses-419!2smx" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+
+            <div class="dato-importante" style="margin-top: 30px; text-align: center;">
+                <strong>¿Quieres conocer más comunidades?</strong><br>
+                Visita la Dirección de Ecología para obtener mapas detallados de todas las zonas 
+                de reforestación en el municipio de Aculco.
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN FORMULARIO -->
+    <div id="formulario" class="seccion">
+        <div class="contenido">
+            <h1>Formulario de Conocimiento</h1>
+            <p style="text-align: center; margin-bottom: 30px;">
+                Este formulario es una evaluación sobre los temas de reforestación vistos en nuestra página.
+                Responde las preguntas para comprobar tu conocimiento sobre el cuidado del medio ambiente.
+            </p>
+
+            <div class="info-completa" style="margin: 15px 0; border-left: 4px solid #40916C;">
+                <h3>¿Qué evaluará este formulario?</h3>
+                <p>
+                    Este cuestionario evalúa tus conocimientos sobre reforestación, especies nativas de Aculco,
+                    técnicas de plantación, beneficios de los bosques y acciones para el cuidado del medio ambiente.
+                    Las preguntas están basadas en la información presentada en las diferentes secciones de esta página.
+                </p>
+            </div>
+
+            <div class="info-completa" style="margin: 15px 0; border-left: 4px solid #40916C;">
+                <h3>Temas que se evalúan</h3>
+                <ul>
+                    <li><strong>Especies nativas:</strong> Identificación de árboles propios de nuestra región</li>
+                    <li><strong>Técnicas de plantación:</strong> Dimensiones correctas para cepas y cuidados</li>
+                    <li><strong>Beneficios de los bosques:</strong> Captación de agua, regulación climática, biodiversidad</li>
+                    <li><strong>Incendios forestales:</strong> Causas y prevención</li>
+                    <li><strong>Temporada de reforestación:</strong> Mejores épocas para plantar</li>
+                    <li><strong>Acciones ambientales:</strong> Hábitos para cuidar el medio ambiente</li>
+                </ul>
+            </div>
+
+            <div class="info-completa" style="margin: 15px 0; border-left: 4px solid #40916C;">
+                <h3>¿Qué necesitas saber antes de responder?</h3>
+                <ul>
+                    <li><strong>Revisa las secciones:</strong> Aculco, San Lucas Totolmaloya y Comunidad 3</li>
+                    <li><strong>Especies nativas:</strong> Pino Blanco, Pino Colorado, Encino Roble, Ocote y Madroño</li>
+                    <li><strong>Especies NO nativas:</strong> Eucalipto y Casuarina</li>
+                    <li><strong>Temporada ideal:</strong> Mayo a Septiembre (temporada de lluvias)</li>                    <li><strong>Cepa correcta:</strong> 40x40 cm de profundidad y ancho</li>
+                    <li><strong>Supervivencia:</strong> 85% en época de lluvias</li>
+                    <li><strong>Incendios:</strong> 98% provocados por el ser humano</li>
+                    <li><strong>Agua captada:</strong> 8,000 litros por hectárea al día</li>
+                </ul>
+            </div>
+
+            <!-- Contenedor del formulario con fallback -->
+            <div class="formulario-container">
+                <iframe id="googleForm" src="https://docs.google.com/forms/d/e/1FAIpQLSdcWXh_ajNHHJZ7Apmmpk-C7gTnm-5oTb3ikABVMTt3OaHyxw/viewform?embedded=true" width="640" height="800" frameborder="0" marginheight="0" marginwidth="0">Cargando formulario...</iframe>
+                
+                <!-- Mensaje de error alternativo -->
+                <div id="formError" class="formulario-error">
+                    <h3 style="color: #40916C; margin-top: 0;">El formulario no está disponible</h3>
+                    <p>Parece que hay un problema para cargar el formulario embebido. Esto puede deberse a:</p>
+                    <ul style="text-align: left;">
+                        <li>Restricciones de privacidad del formulario</li>
+                        <li>Necesitas iniciar sesión en Google</li>
+                        <li>Problemas de conexión</li>
+                    </ul>
+                    <p><strong>Solución:</strong> Haz clic en el botón de abajo para abrir el formulario en una nueva pestaña:</p>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdcWXh_ajNHHJZ7Apmmpk-C7gTnm-5oTb3ikABVMTt3OaHyxw/viewform" target="_blank" class="btn-formulario">Abrir Formulario en Nueva Pestaña</a>
+                </div>
+            </div>
+
+            <div class="info-completa" style="margin: 15px 0; border-left: 4px solid #40916C;">
+                <h3>Consejos para responder correctamente</h3>
+                <ol>
+                    <li><strong>Lee atentamente</strong> cada pregunta antes de seleccionar tu respuesta</li>
+                    <li><strong>Revisa la información</strong> en las secciones de la página si tienes dudas</li>
+                    <li><strong>Presta atención</strong> a las preguntas de selección múltiple</li>
+                    <li><strong>Tómate tu tiempo</strong> para responder con precisión</li>
+                </ol>
+            </div>
+
+            <div class="dato-importante" style="text-align: center;">
+                <strong>Importante:</strong><br>
+                Este formulario busca medir tu conocimiento sobre reforestación y medio ambiente.<br>
+                Cada respuesta correcta demuestra que estás informado sobre cómo cuidar nuestros bosques.
+            </div>
+
+            <div class="info-completa" style="margin: 15px 0; border-left: 4px solid #40916C;">
+                <h3>¿Tienes dudas sobre las preguntas?</h3>
+                <p>
+                    <strong>Dirección de Ecología - Aculco</strong><br>
+                    Ubicación: Oficinas administrativas, calle Alfonso Díaz de la Vega num 03, Aculco<br>
+                    Horario: Lunes a Viernes 9:00 - 17:00 hrs<br>
+                    <em>Para cualquier consulta sobre los temas evaluados, acude directamente a nuestras oficinas.</em>
+                </p>
+            </div>        </div>
+    </div>
+    <!-- FOOTER CON REDES SOCIALES -->
+    <footer>
+        <h3>Síguenos en nuestras redes sociales</h3>
+        <p>
+            <a href="https://www.facebook.com" target="_blank">Facebook</a>
+            <a href="https://www.instagram.com" target="_blank">Instagram</a>
+            <a href="https://www.twitter.com" target="_blank">Twitter</a>
+        </p>
+        <p>&copy; 2026 EPO 165 San Lucas Totolmaloya - Reduciendo nuestra Huella</p>
+        <p><small>Dirección de Ecología - Municipio de Aculco, Estado de México</small></p>
+    </footer>
+
+    <!-- SCRIPT PARA CAMBIAR DE SECCIONES Y DROPDOWN -->
+    <script>
+        function mostrarSeccion(idSeccion) {
+            // Ocultar todas las secciones
+            var secciones = document.getElementsByClassName('seccion');
+            for (var i = 0; i < secciones.length; i++) {
+                secciones[i].classList.remove('activa');
+            }
+            
+            // Mostrar la sección seleccionada
+            var seccionSeleccionada = document.getElementById(idSeccion);
+            if (seccionSeleccionada) {
+                seccionSeleccionada.classList.add('activa');
+            }
+            
+            // Remover active de todos los tabs
+            var todosLosTabs = document.querySelectorAll('nav ul li a, .dropdown-btn');
+            todosLosTabs.forEach(function(tab) {
+                tab.classList.remove('active');
+            });
+            
+            // Agregar active al tab correspondiente
+            var tabSeleccionado = document.getElementById('tab-' + idSeccion);
+            if (tabSeleccionado) {
+                tabSeleccionado.classList.add('active');
+            }
+            
+            // Si es una sección del dropdown, activar el botón del dropdown también
+            if (idSeccion === 'comunidad2' || idSeccion === 'comunidad3' || 
+                idSeccion === 'mapas' || idSeccion === 'formulario') {
+                var dropdownBtn = document.querySelector('.dropdown-btn');
+                if (dropdownBtn) {
+                    dropdownBtn.classList.add('active');
+                }
+            }
+                        // Cerrar dropdown
+            closeDropdown();
+            
+            // Scroll al inicio
+            window.scrollTo(0, 0);
+            
+            return false;
+        }
+        
+        // Dropdown functions
+        function toggleDropdown() {
+            var dropdown = document.getElementById('dropdown-menu');
+            if (dropdown) {
+                dropdown.classList.toggle('active');
+            }
+        }
+
+        function closeDropdown() {
+            var dropdown = document.getElementById('dropdown-menu');
+            if (dropdown) {
+                dropdown.classList.remove('active');
+            }
+        }
+
+        // Close dropdown when clicking outside
+        window.onclick = function(event) {
+            if (!event.target.matches('.dropdown-btn') && !event.target.closest('.dropdown')) {
+                closeDropdown();
+            }
+        }
+
+        // Detectar si el formulario de Google cargó correctamente
+        function formLoaded() {
+            console.log("Formulario cargado");
+        }
+
+        function formError() {
+            var formError = document.getElementById('formError');
+            var googleForm = document.getElementById('googleForm');
+            if (formError) {
+                formError.classList.add('activo');
+            }
+            if (googleForm) {
+                googleForm.style.display = 'none';
+            }
+        }
+
+        // Verificar después de 5 segundos si el formulario tiene el error de Google
+        setTimeout(function() {
+            var iframe = document.getElementById('googleForm');            if (iframe) {
+                try {
+                    var iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+                    if (iframeDoc.body.innerHTML.indexOf('No se puede acceder') !== -1 || 
+                        iframeDoc.body.innerHTML.indexOf('Cuenta de Google') !== -1) {
+                        formError();
+                    }
+                } catch(e) {
+                    // Si hay error de CORS, mostrar el mensaje de todas formas
+                    formError();
+                }
+            }
+        }, 5000);
+    </script>
+
+</body>
+</html>
